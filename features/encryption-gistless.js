@@ -41,7 +41,7 @@ export function encryptSecret(plainValue, encKey, secretKey) {
     const iv = crypto.randomBytes(16);
     
     // Use AES-256-CBC (common for Java compatibility)
-    const cipher = crypto.createCipheriv('aes-256-cbc', keyBuf, iv);
+    const cipher = crypto.createCipher('aes-256-cbc', keyBuf, iv);
     
     // Encrypt
     let encrypted = cipher.update(plainValue, 'utf8', 'hex');
@@ -140,4 +140,5 @@ export async function getAbsoluteEncKey(vaultUrl, vaultToken, defaultKey, applic
     return defaultKey;
   }
 }
+
 
